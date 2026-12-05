@@ -23,5 +23,6 @@ type BeverageType = {
   base: BaseBeverageType;
   syrup: SyrupType;
   creamer: CreamerType;
+  created_by: string
 };
 export type { BaseBeverageType, CreamerType, SyrupType, BeverageType };

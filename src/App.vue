@@ -65,8 +65,33 @@
         </template>
       </li>
     </ul>
-    <input type="text" placeholder="Beverage Name" />
-    <button>🍺 Make Beverage</button>
+    <div class="user-auth">
+      <button v-if="!beverageStore.user" @click="signIn()">Sign in with Google</button>
+    </div>
+    <input type="text" placeholder="Beverage Name" v-model="beverageStore.currentName" />
+    <button :disabled="isDisabled" @click="beverageStore.makeBeverage()">🍺 Make Beverage</button>
+    <div v-if="beverageStore.user" class="display-name">
+      <span>Hello, {{ beverageStore.user.displayName }} </span>
+      <space></space>
+      <button @click="beverageStore.user = null">Sign Out</button>
+    </div>
+    <div v-if="beverageStore.message.length > 0" class="messages">
+      <span>{{ beverageStore.message }}</span>
+    </div>
+
+    <template v-if="beverageStore.user !== null" v-for="bev in beverageStore.beverages" :key="bev.id">
+      <label>
+        <input
+          type="radio"
+          name="beverages"
+          :id="`r${bev}`"
+          :value="bev"
+          v-model="beverageStore.currentBeverage"
+          @change="beverageStore.showBeverage()"
+        />
+        {{ bev.name }}
+      </label>
+    </template>
   </div>
   <div id="beverage-container" style="margin-top: 20px"></div>
 </template>
@@ -74,7 +99,47 @@
 <script setup lang="ts">
 import Beverage from "./components/Beverage.vue";
 import { useBeverageStore } from "./stores/beverageStore";
+import { onMounted, ref } from "vue"
+
+import { onAuthStateChanged, signInWithPopup } from "firebase/auth"
+import { auth, provider } from "./firebase.ts"
+import { signOut } from "firebase/auth"
+
 const beverageStore = useBeverageStore();
+const { init, setUser } = beverageStore
+
+const isDisabled = ref(true)
+
+let currentUser = auth.currentUser
+
+onAuthStateChanged(auth, async (user) => {
+  if((currentUser === null) && (user !== null)){
+    //just logged in
+    console.log("login")
+    currentUser = user
+  }
+  if(currentUser !== null && user === null){
+    //logout
+    console.log("logout")
+    beverageStore.signOutFun()
+
+  }
+})
+
+function signIn () {
+  signInWithPopup(auth, provider).then((result) => {
+    setUser(result.user)
+    isDisabled.value = false
+  })
+  .catch((error: any) => {
+    console.log("Sign in error: ", error)
+  })
+}
+
+
+onMounted(() => {
+  init()
+})
 </script>
 
 <style lang="scss">
