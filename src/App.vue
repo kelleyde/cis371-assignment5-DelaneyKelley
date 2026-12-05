@@ -75,7 +75,7 @@
       <space></space>
       <button @click="beverageStore.user = null">Sign Out</button>
     </div>
-    <div v-if="beverageStore.message.length > 0" class="messages">
+    <div v-if="beverageStore.message.length > 0 && beverageStore.user !== null" class="messages">
       <span>{{ beverageStore.message }}</span>
     </div>
 
