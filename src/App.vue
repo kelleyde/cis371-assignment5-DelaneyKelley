@@ -103,7 +103,6 @@ import { onMounted, ref } from "vue"
 
 import { onAuthStateChanged, signInWithPopup } from "firebase/auth"
 import { auth, provider } from "./firebase.ts"
-import { signOut } from "firebase/auth"
 
 const beverageStore = useBeverageStore();
 const { init, setUser } = beverageStore

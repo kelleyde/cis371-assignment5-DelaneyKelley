@@ -18,8 +18,7 @@ import {
   query, 
   where
 } from "firebase/firestore";
-import { User, onAuthStateChanged, Unsubscribe } from "firebase/auth"
-import { auth } from "../firebase.ts"
+import { User } from "firebase/auth"
 
 import { ref } from "vue"
 
