@@ -148,7 +148,7 @@ export const useBeverageStore = defineStore("BeverageStore", {
             this.currentBeverage
           )
 
-          addBev(this.currentBeverage, this.user)
+          addBev(this.currentBeverage)
           this.message = "Beverage " +this.currentName+" made successfully!"
           console.log(this.message)
         }
