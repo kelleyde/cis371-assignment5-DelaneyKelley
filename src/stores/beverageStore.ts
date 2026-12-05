@@ -75,7 +75,7 @@ async function loadData(collectName: string) {
   }
 }
 
-async function addBev(beverage: BeverageType, user: User) {
+async function addBev(beverage: BeverageType) {
   const bevDoc = doc(db, "beverages", beverage.id)
   await setDoc(bevDoc, beverage)
   return true
